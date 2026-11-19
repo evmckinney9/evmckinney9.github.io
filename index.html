@@ -10,41 +10,26 @@ title: Home
 
 <div class="content">
 
-  {% if site.data.about.interests %}
-  <h2 class="sec-label g">Research Interests</h2>
-  <ul class="interests">
-    {% for item in site.data.about.interests %}
-    <li>{{ item }}</li>
-    {% endfor %}
-  </ul>
-  {% endif %}
 
   {% assign blog_url = site.data.about.blog_url | default: 'https://blog.evm9.dev' %}
   {% assign blog_host = blog_url | replace: 'https://', '' | replace: 'http://', '' %}
-  <h2 class="sec-label b">Latest Post</h2>
+  <h2 class="sec-label">Latest Post</h2>
   <div class="blog-card" id="latest-post">
-    <div class="bc-head">
-      <span><a href="{{ blog_url }}">{{ blog_host }}</a></span>
-      <span class="bc-date">—</span>
-    </div>
-    <div class="bc-body">
-      <h3 class="bc-title"><a href="{{ blog_url }}">Loading latest post…</a></h3>
-      <p class="bc-excerpt"></p>
-    </div>
+    <h3 class="bc-title"><a href="{{ blog_url }}">Loading latest post…</a></h3>
+    <p class="bc-meta"><span class="bc-date"></span><span class="bc-sep"> · </span><a href="{{ blog_url }}">{{ blog_host }}</a></p>
+    <p class="bc-excerpt"></p>
   </div>
 
-  <h2 class="sec-label r">Selected Publications</h2>
+  <h2 class="sec-label">Selected Publications</h2>
   {% assign sorted_publications = site.data.publications | sort: "date" | reverse %}
   {% for pub in sorted_publications %}
   <article class="pub">
-    {% if pub.venue_short %}
-    <div class="pub-band">{{ pub.venue_short }}</div>
-    {% endif %}
     <div class="pub-body">
       {% if pub.image %}
       <img class="pub-img" src="{{ pub.image | relative_url }}" alt="{{ pub.title }} figure" loading="lazy" decoding="async">
       {% endif %}
       <div class="pub-text">
+        {% if pub.venue_short %}<div class="pub-tag{% unless pub.journal %} preprint{% endunless %}">{{ pub.venue_short }}</div>{% endif %}
         <h3 class="pub-title">{{ pub.title }}</h3>
         <p class="pub-authors">{{ pub.authors | markdownify | replace: '<p>', '' | replace: '</p>', '' }}</p>
         {% if pub.journal %}
@@ -68,7 +53,7 @@ title: Home
   {% endfor %}
 
   {% if site.data.teaching %}
-  <h2 class="sec-label k">Teaching</h2>
+  <h2 class="sec-label">Teaching</h2>
   <div class="teaching">
     {% for block in site.data.teaching %}
     <div class="teaching-row">
@@ -86,14 +71,6 @@ title: Home
   <footer>
     <span>last updated {{ site.time | date: "%Y-%m-%d" }}</span>
     <span>hosted on <a href="https://pages.github.com">github pages</a></span>
-    <span>
-      <span class="swatch" style="background:#fffcf2"></span>cosmic latte ·
-      <span class="swatch" style="background:#fff4ea"></span>sun above atmosphere ·
-      <span class="swatch" style="background:#4f7942"></span>chlorophyll-a ·
-      <span class="swatch" style="background:#7b1e2e"></span>deoxyhemoglobin ·
-      <span class="swatch" style="background:#7a9fb5"></span>liquid oxygen ·
-      <span class="swatch" style="background:#0a0e1a;border-color:#444"></span>CMB cold-spot
-    </span>
   </footer>
 
 </div>

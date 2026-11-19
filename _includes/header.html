@@ -1,7 +1,6 @@
 <aside>
   <div class="rail-top">
     <div class="rail-name">{{ site.data.about.name }}</div>
-    <div class="rail-handle">~ evm9</div>
   </div>
 
   <div class="rail-photo-wrap">
@@ -15,17 +14,10 @@
   </div>
 
   <div class="rail-body">
-    <div class="rail-id">
-      {% if site.data.about.role %}
-      <div><span class="k">role</span> <span class="v">{{ site.data.about.role }}</span></div>
-      {% endif %}
-      {% if site.data.about.field %}
-      <div><span class="k">field</span> <span class="v">{{ site.data.about.field }}</span></div>
-      {% endif %}
-      {% if site.data.about.affiliation %}
-      <div><span class="k">aff</span> <span class="v">{{ site.data.about.affiliation }}</span></div>
-      {% endif %}
-    </div>
+    <p class="rail-id">
+      {{ site.data.about.role }}<br>
+      {{ site.data.about.affiliation }}
+    </p>
 
     {% if site.data.about.emails %}
     <div class="rail-block">
