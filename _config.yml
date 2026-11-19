@@ -17,6 +17,7 @@ google_analytics: G-0S6658MQKV
 # Build settings
 plugins:
   - jekyll-seo-tag
+  - jekyll-sitemap
 
 # Front Matter Defaults
 # https://jekyllrb.com/docs/configuration/front-matter-defaults/
@@ -46,3 +47,8 @@ defaults:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+exclude:
+  - Makefile
+  - README.md
+  - .ruby-version

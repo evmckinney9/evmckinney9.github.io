@@ -14,19 +14,13 @@ under `assets/`.
 
 ## Local development
 
-Requires Ruby 3.3 (see `.ruby-version`). One-time system setup on Debian/Ubuntu:
+GitHub Pages builds this site with the `github-pages` gem (Jekyll 3.10 on Ruby 3.3; see
+<https://pages.github.com/versions/>), and `.ruby-version` pins the same Ruby. That gem does not
+install on Ruby 4, which is what Fedora ships, so use a Ruby 3.3 from a version manager such as
+[mise](https://mise.jdx.dev/) (`mise use ruby@3.3`).
 
 ```bash
-sudo apt-get install -y ruby-dev build-essential
-gem install --user-install bundler
-echo 'export PATH="$HOME/.local/share/gem/ruby/$(ruby -e "puts RUBY_VERSION.split(\".\")[0..1].join(\".\")").0/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
-```
-
-Then in this repo:
-
-```bash
-make install   # bundle install
+make init      # bundle install
 make serve     # bundle exec jekyll serve --livereload
 ```
 
@@ -36,11 +30,13 @@ Other targets:
 
 ```bash
 make build     # production build into _site/
+make test      # build, then check internal links with html-proofer (gem install html-proofer)
 make update    # bump gems
 make clean     # wipe _site and caches
 ```
 
 ## Deployment
 
-Pushes to `main` trigger `.github/workflows/jekyll.yml`, which builds the site and deploys via
-the GitHub Pages action. PRs run the build only.
+GitHub Pages builds and deploys `main` itself (Settings → Pages → Deploy from a branch).
+`.github/workflows/jekyll.yml` only checks the site: it builds with the same gems and runs
+html-proofer on every push and pull request, so a broken `pdf:` or `slides:` path fails there.
