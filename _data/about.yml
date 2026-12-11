@@ -1,26 +1,27 @@
 name: "Evan McKinney"
-role: "Postdoctoral Researcher"
+role: "Member of Technical Staff"
+role_detail: "Qiskit Developer"
 field: "Computer Engineering"
-affiliation: "Yale University"
+affiliation: "IBM"
 picture: "/assets/img/profile.jpg"
 picture_hover: "/assets/img/profile_hover.jpg"
 picture_wide: "/assets/img/profile_wide.jpg"
 
 bio: |
-  I am a postdoctoral researcher at Yale working on compilers and instruction
-  sets for superconducting quantum computers, including quantum circuit
-  synthesis, hardware–compiler co-design, and compilation for error-corrected
-  qubits. I work with [Yongshan Ding](https://www.yongshanding.com/) in
+  I am a Member of Technical Staff at IBM, where I work as a Qiskit developer.
+  My research is on compilers and instruction sets for superconducting quantum
+  computers, including quantum circuit synthesis, hardware–compiler co-design,
+  and compilation for error-corrected qubits. Previously, I was a postdoctoral
+  researcher at Yale with [Yongshan Ding](https://www.yongshanding.com/) in
   Computer Science and [Robert Schoelkopf](https://rsl.yale.edu/) in Applied
-  Physics, and contribute to the open-source Qiskit compiler stack as a
-  Qiskit Advocate. I received my PhD from the University of Pittsburgh,
-  co-advised by [Alex K. Jones](https://www.alex-k-jones.org/) and
+  Physics. I received my PhD from the University of Pittsburgh, co-advised by
+  [Alex K. Jones](https://www.alex-k-jones.org/) and
   [Michael Hatridge](https://hatlab.yale.edu/), and degrees in Computer
   Engineering and Physics from Iowa State University.
 
 emails:
   - evmckinney9@gmail.com
-  - evan.mckinney@yale.edu
+  - evm9@ibm.com
 
 github_username:   evmckinney9
 linkedin_username: evm9

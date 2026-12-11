@@ -16,6 +16,7 @@
   <div class="rail-body">
     <p class="rail-id">
       {{ site.data.about.role }}<br>
+      {% if site.data.about.role_detail %}<span class="rail-role-detail">{{ site.data.about.role_detail }}</span><br>{% endif %}
       {{ site.data.about.affiliation }}
     </p>
 
